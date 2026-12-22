@@ -1134,3 +1134,316 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   HOMEPAGE MOBILE VALUE CARD FIX
+========================================= */
+
+@media (max-width: 700px) {
+
+  .website .values-section {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    padding: 48px 5% !important;
+    align-items: stretch;
+  }
+
+  .website .values-intro {
+    grid-column: 1 / -1;
+    padding: 0 0 15px !important;
+  }
+
+  .website .values-intro h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .website .values-intro > p:last-child {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .website .value-item {
+    min-width: 0;
+    min-height: 155px !important;
+    padding: 12px 9px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  .website .value-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
+    margin: 0 0 13px !important;
+    flex-shrink: 0;
+  }
+
+  .website .value-item h3 {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 7px;
+  }
+
+  .website .value-item p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .website .hero {
+    min-height: 570px;
+    padding: 115px 7% 85px !important;
+  }
+
+  .website .hero-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .website .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Center both homepage buttons */
+  .website .hero-buttons {
+    width: 100%;
+    align-items: center !important;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .website .hero-buttons .button {
+    width: 100%;
+    max-width: 290px;
+    min-height: 46px;
+  }
+
+  .website .about-section,
+  .website .services-section,
+  .website .portfolio-section {
+    padding-top: 55px !important;
+    padding-bottom: 55px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .website .values-section {
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+    gap: 6px !important;
+  }
+
+  .website .value-item {
+    padding: 9px 7px !important;
+  }
+
+  .website .value-item h3 {
+    font-size: 11px;
+  }
+
+  .website .value-item p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   NOVATRIX - FINAL HOMEPAGE MOBILE FIX
+========================================= */
+
+@media (max-width: 700px) {
+
+  .website {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Homepage hero */
+  .website .hero {
+    width: 100%;
+    min-height: 590px;
+    height: auto;
+    padding: 125px 7% 90px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .website .hero-content {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .website .hero h1 {
+    font-size: clamp(39px, 10vw, 55px);
+    line-height: 1.13;
+    margin-bottom: 20px;
+  }
+
+  .website .hero-description {
+    margin: 0 auto 25px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Both hero buttons */
+  .website .hero-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .website .hero-buttons .button {
+    width: 100%;
+    max-width: 290px;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Three homepage value cards horizontally */
+  .website .values-section {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 48px 5% !important;
+    align-items: stretch;
+  }
+
+  .website .values-intro {
+    grid-column: 1 / -1;
+    padding: 0 0 18px !important;
+  }
+
+  .website .values-intro h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .website .values-intro > p:last-child {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .website .value-item {
+    width: 100%;
+    min-width: 0;
+    min-height: 155px !important;
+    height: auto !important;
+    padding: 12px 9px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+
+  .website .value-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    margin: 0 0 12px !important;
+    font-size: 17px;
+  }
+
+  .website .value-item h3 {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .website .value-item p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Reduce large empty spaces between sections */
+  .website .about-section {
+    padding: 55px 7% !important;
+    gap: 30px;
+  }
+
+  .website .about-image {
+    height: 280px;
+  }
+
+  .website .services-section,
+  .website .portfolio-section {
+    padding: 55px 7% !important;
+  }
+
+  .website .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .website .services-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .website .service-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .website .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .website .project-card:last-child {
+    grid-column: auto;
+  }
+
+  .website .feature-section {
+    grid-template-columns: 1fr;
+  }
+
+  .website .feature-image,
+  .website .feature-image img {
+    height: 250px;
+    min-height: 250px;
+  }
+
+  .website .feature-content {
+    padding: 45px 7%;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 380px) {
+
+  .website .values-section {
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+    gap: 6px !important;
+  }
+
+  .website .value-item {
+    padding: 10px 7px !important;
+    min-height: 150px !important;
+  }
+
+  .website .value-item h3 {
+    font-size: 11px;
+  }
+
+  .website .value-item p {
+    font-size: 9px;
+  }
+}

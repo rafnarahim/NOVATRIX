@@ -417,3 +417,28 @@
   outline: 2px solid #c7a66a;
   outline-offset: 4px;
 }
+
+@media (max-width: 768px) {
+
+  .site-header {
+    position: relative;
+    z-index: 200;
+  }
+
+  .site-navbar {
+    min-height: 75px;
+  }
+
+  .site-header:has(+ .site-main .hero) {
+    position: absolute;
+  }
+
+  .site-main {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .site-nav-links.open {
+    z-index: 300;
+  }
+}
