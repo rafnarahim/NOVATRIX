@@ -1,10 +1,24 @@
 
+/* =========================================
+   NOVATRIX - SHARED LAYOUT
+   Header, navigation and footer
+========================================= */
+
+.site-header,
+.site-header *,
+.site-footer,
+.site-footer * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
 .site-header {
   position: relative;
   width: 100%;
   background: #fbf9f4;
-  z-index: 100;
-  border-bottom: 1px solid #e8e1d5;
+  z-index: 200;
+  border-bottom: 1px solid #dcd2c2;
 }
 
 .site-navbar {
@@ -17,17 +31,22 @@
   gap: 30px;
 }
 
+/* LOGO */
+
 .site-logo {
   color: #10253b;
   font-size: 27px;
   font-weight: 800;
   letter-spacing: 2px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-logo span {
   color: #c7a66a;
 }
+
+/* NAVIGATION */
 
 .site-nav-links {
   display: flex;
@@ -40,7 +59,7 @@
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .site-nav-links a:hover,
@@ -48,39 +67,127 @@
   color: #b18d50;
 }
 
+/* LET'S TALK BUTTON */
+
 .site-nav-links .site-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
   background: #10253b;
   color: #fff;
-  padding: 14px 23px;
-  border-radius: 4px;
+  padding: 13px 23px;
+  border: 1px solid #10253b;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
 .site-nav-links .site-contact-button:hover {
   background: #c7a66a;
   color: #10253b;
+  border-color: #c7a66a;
+  transform: translateY(-2px);
 }
 
 .site-contact-button span {
-  margin-left: 8px;
+  margin-left: 5px;
 }
+
+/* MOBILE MENU BUTTON */
 
 .site-menu-toggle {
   display: none;
-  border: none;
-  background: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dcd2c2;
+  border-radius: 3px;
+  background: #fbf9f4;
   color: #10253b;
-  font-size: 27px;
+  font-size: 25px;
   cursor: pointer;
 }
 
+/* MAIN */
+
 .site-main {
   min-height: 60vh;
+  width: 100%;
 }
 
+/* =========================================
+   TRANSPARENT HEADER OVER HERO SECTIONS
+   Applies to Home, About, Services and Portfolio
+========================================= */
+
+.site-header:has(+ .site-main .hero),
+.site-header:has(+ .site-main .page-hero) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid rgba(225, 201, 155, 0.18);
+  z-index: 200;
+}
+
+.site-header:has(+ .site-main .hero) .site-navbar,
+.site-header:has(+ .site-main .page-hero) .site-navbar {
+  min-height: 88px;
+}
+
+/* White logo */
+
+.site-header:has(+ .site-main .hero) .site-logo,
+.site-header:has(+ .site-main .page-hero) .site-logo {
+  color: #ffffff;
+}
+
+/* White navigation links */
+
+.site-header:has(+ .site-main .hero) .site-nav-links a,
+.site-header:has(+ .site-main .page-hero) .site-nav-links a {
+  color: #ffffff;
+}
+
+/* Gold hover and active state */
+
+.site-header:has(+ .site-main .hero) .site-nav-links a:hover,
+.site-header:has(+ .site-main .hero) .site-nav-links a.active,
+.site-header:has(+ .site-main .page-hero) .site-nav-links a:hover,
+.site-header:has(+ .site-main .page-hero) .site-nav-links a.active {
+  color: #e1c99b;
+}
+
+/* Keep Let's Talk button visible */
+
+.site-header:has(+ .site-main .hero) .site-contact-button,
+.site-header:has(+ .site-main .page-hero) .site-contact-button {
+  background: #c7a66a;
+  color: #10253b;
+  border-color: #c7a66a;
+}
+
+.site-header:has(+ .site-main .hero) .site-contact-button:hover,
+.site-header:has(+ .site-main .page-hero) .site-contact-button:hover {
+  background: #ffffff;
+  color: #10253b;
+  border-color: #ffffff;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
 .site-footer {
+  width: 100%;
   background: #091a2c;
   color: #fff;
   padding: 65px 0 0;
+  border-top: 1px solid #344354;
 }
 
 .site-footer-main {
@@ -117,10 +224,13 @@
 }
 
 .site-footer-column a {
+  width: fit-content;
+  max-width: 100%;
   color: #b8c0c9;
   font-size: 13px;
   text-decoration: none;
   transition: color 0.2s ease;
+  overflow-wrap: anywhere;
 }
 
 .site-footer-column a:hover {
@@ -139,32 +249,62 @@
   border-top: 1px solid #344354;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
   color: #aeb8c3;
   font-size: 12px;
 }
 
+.site-footer-bottom p {
+  margin: 0;
+}
+
+.site-footer-bottom a {
+  color: #e1c99b;
+  text-decoration: none;
+}
+
+.site-footer-bottom a:hover {
+  color: #fff;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
 @media (max-width: 768px) {
+
   .site-navbar {
+    width: 90%;
     min-height: 75px;
+    gap: 15px;
+  }
+
+  .site-logo {
+    font-size: 23px;
   }
 
   .site-menu-toggle {
-    display: block;
+    display: inline-flex;
+    flex-shrink: 0;
   }
+
+  /* Mobile dropdown */
 
   .site-nav-links {
     display: none;
     position: absolute;
-    top: 75px;
+    top: 100%;
     left: 0;
     width: 100%;
-    padding: 25px 5%;
+    padding: 22px 5% 26px;
     background: #fbf9f4;
-    border-bottom: 1px solid #e8e1d5;
+    border-top: 1px solid #e8e1d5;
+    border-bottom: 1px solid #dcd2c2;
+    box-shadow: 0 12px 20px rgba(16, 37, 59, 0.12);
     flex-direction: column;
     align-items: stretch;
-    gap: 22px;
+    gap: 15px;
   }
 
   .site-nav-links.open {
@@ -172,26 +312,108 @@
   }
 
   .site-nav-links a {
-    padding: 5px 0;
+    display: block;
+    width: 100%;
+    padding: 9px 0;
+    font-size: 15px;
   }
 
   .site-nav-links .site-contact-button {
+    width: 100%;
+    min-height: 48px;
     text-align: center;
+    padding: 13px 20px;
+  }
+
+  /* Dark dropdown over hero pages */
+
+  .site-header:has(+ .site-main .hero) .site-nav-links,
+  .site-header:has(+ .site-main .page-hero) .site-nav-links {
+    background: #10253b;
+    border-top: 1px solid rgba(225, 201, 155, 0.25);
+    border-bottom: 1px solid rgba(225, 201, 155, 0.25);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .site-header:has(+ .site-main .hero) .site-nav-links a,
+  .site-header:has(+ .site-main .page-hero) .site-nav-links a {
+    color: #ffffff;
+  }
+
+  .site-header:has(+ .site-main .hero) .site-nav-links a:hover,
+  .site-header:has(+ .site-main .page-hero) .site-nav-links a:hover {
+    color: #e1c99b;
+  }
+
+  .site-header:has(+ .site-main .hero) .site-nav-links .site-contact-button,
+  .site-header:has(+ .site-main .page-hero) .site-nav-links .site-contact-button {
+    background: #c7a66a;
+    color: #10253b;
+    border-color: #c7a66a;
+  }
+
+  /* Hamburger on dark hero */
+
+  .site-header:has(+ .site-main .hero) .site-menu-toggle,
+  .site-header:has(+ .site-main .page-hero) .site-menu-toggle {
+    color: #ffffff;
+    background: rgba(16, 37, 59, 0.4);
+    border-color: rgba(225, 201, 155, 0.65);
+  }
+
+  .site-footer {
+    padding-top: 48px;
   }
 
   .site-footer-main {
     grid-template-columns: 1fr 1fr;
-    gap: 35px 20px;
+    gap: 35px 25px;
+    padding-bottom: 40px;
   }
 
   .site-footer-bottom {
+    align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    line-height: 1.7;
   }
 }
 
+/* =========================================
+   SMALL PHONES
+========================================= */
+
 @media (max-width: 420px) {
+
+  .site-navbar {
+    width: 90%;
+    min-height: 70px;
+  }
+
+  .site-logo {
+    font-size: 21px;
+    letter-spacing: 1.5px;
+  }
+
   .site-footer-main {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
+
+  .site-footer-brand p {
+    max-width: 100%;
+  }
+
+  .site-footer-bottom {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.site-nav-links a:focus-visible,
+.site-menu-toggle:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid #c7a66a;
+  outline-offset: 4px;
 }
