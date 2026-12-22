@@ -35,6 +35,42 @@ const services = [
   },
 ];
 
+const projects = [
+  {
+    number: "01",
+    category: "ARTIFICIAL INTELLIGENCE",
+    title: "Smart Support AI",
+    description:
+      "An AI-powered customer support concept designed to answer questions, guide visitors and improve customer interactions.",
+    technologies: ["React", "AI", "Supabase"],
+    image:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
+    type: "Concept Project",
+  },
+  {
+    number: "02",
+    category: "WEB DEVELOPMENT",
+    title: "Digital Business Platform",
+    description:
+      "A modern corporate website concept focused on responsive layouts, elegant design and a smooth user experience.",
+    technologies: ["React", "JavaScript", "CSS"],
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+    type: "Concept Project",
+  },
+  {
+    number: "03",
+    category: "DATA ANALYTICS",
+    title: "Customer Insights",
+    description:
+      "A data analytics dashboard concept that helps businesses understand customer behaviour and identify potential churn.",
+    technologies: ["Python", "Machine Learning", "Dashboard"],
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+    type: "Concept Project",
+  },
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -96,7 +132,6 @@ function App() {
 
   return (
     <div className="website">
-
       {/* NAVIGATION */}
       <header className="navbar">
         <a href="#home" className="brand" onClick={closeMenu}>
@@ -118,6 +153,7 @@ function App() {
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#projects" onClick={closeMenu}>Portfolio</a>
 
           <a
             href="#contact"
@@ -130,7 +166,6 @@ function App() {
       </header>
 
       <main>
-
         {/* HERO */}
         <section className="hero" id="home">
           <div className="hero-overlay"></div>
@@ -303,6 +338,74 @@ function App() {
           </div>
         </section>
 
+        {/* FEATURED PROJECTS / PORTFOLIO */}
+        <section className="portfolio-section" id="projects">
+          <div className="section-heading portfolio-heading">
+            <div>
+              <p className="eyebrow">OUR SELECTED WORK</p>
+              <h2>Featured Projects</h2>
+            </div>
+
+            <p>
+              Exploring the possibilities of technology through
+              intelligent ideas, thoughtful design and digital solutions.
+            </p>
+          </div>
+
+          <div className="portfolio-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.number}>
+                <div className="project-image">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                  />
+
+                  <span className="project-type">
+                    {project.type}
+                  </span>
+                </div>
+
+                <div className="project-content">
+                  <div className="project-meta">
+                    <span>{project.category}</span>
+                    <span>{project.number}</span>
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  <p>{project.description}</p>
+
+                  <div className="project-technologies">
+                    {project.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+
+                  <a
+                    href="#contact"
+                    className="project-link"
+                    aria-label={`Discuss a project like ${project.title}`}
+                  >
+                    Discuss a Similar Project <span>↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="portfolio-bottom">
+            <p>
+              Have an idea for a project? Let's create something meaningful.
+            </p>
+
+            <a href="#contact" className="text-link">
+              Start a project with us ↗
+            </a>
+          </div>
+        </section>
+
         {/* FEATURE SECTION */}
         <section className="feature-section">
           <div className="feature-image">
@@ -430,7 +533,7 @@ function App() {
               value={form.message}
               onChange={handleChange}
               minLength="10"
-              maxLength="3000"
+              maxLength="2000"
               rows="4"
               required
             />
@@ -456,17 +559,14 @@ function App() {
             )}
           </form>
         </section>
-
       </main>
 
       {/* FOOTER */}
       <footer className="footer">
         <div className="footer-main">
-
           <div className="footer-brand">
             <a href="#home" className="brand footer-logo">
               <span className="brand-mark">N</span>
-
               <span>
                 NOVATRIX<span className="brand-dot">.</span>
               </span>
@@ -483,6 +583,7 @@ function App() {
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#services">Services</a>
+            <a href="#projects">Portfolio</a>
             <a href="#contact">Contact</a>
           </div>
 
@@ -498,18 +599,21 @@ function App() {
             <p>Have a project in mind?</p>
             <a href="#contact">Let's talk ↗</a>
           </div>
-
         </div>
 
         <div className="footer-bottom">
           <span>© 2026 NOVATRIX. All rights reserved.</span>
+
           <span>Designed with purpose. Built for the future.</span>
+
+          <a href="/admin" className="admin-access">
+            <span>♙</span> Administrator Access
+          </a>
         </div>
       </footer>
 
       {/* NOVATRIX AI CHATBOT */}
       <Chatbot />
-
     </div>
   );
 }
