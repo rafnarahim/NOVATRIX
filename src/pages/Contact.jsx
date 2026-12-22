@@ -46,7 +46,8 @@ function Contact() {
     if (form.message.trim().length < 10) {
       setStatus({
         type: "error",
-        message: "Please enter a message with at least 10 characters.",
+        message:
+          "Please enter a message with at least 10 characters.",
       });
       return;
     }
@@ -69,7 +70,8 @@ function Contact() {
 
       setStatus({
         type: "success",
-        message: "Thank you! Your enquiry has been submitted successfully.",
+        message:
+          "Thank you! Your enquiry has been submitted successfully.",
       });
 
       setForm({
@@ -83,7 +85,8 @@ function Contact() {
 
       setStatus({
         type: "error",
-        message: "Unable to submit your enquiry right now. Please try again.",
+        message:
+          "Unable to submit your enquiry right now. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -94,9 +97,11 @@ function Contact() {
     <div className="inner-page contact-page">
       <section className="page-hero">
         <p className="eyebrow">CONTACT / LET'S TALK</p>
+
         <h1>
           Let's build something <span>together.</span>
         </h1>
+
         <p>
           Have an idea, a question or a project in mind?
           Tell us about it. We'd love to hear from you.
@@ -106,9 +111,11 @@ function Contact() {
       <section className="contact-section">
         <div className="contact-information">
           <p className="eyebrow">GET IN TOUCH</p>
+
           <h2>
             Every great project starts with a <span>conversation.</span>
           </h2>
+
           <p>
             Share your requirements with us. We'll review your
             enquiry and explore how NOVATRIX can help.
@@ -118,7 +125,9 @@ function Contact() {
             <span>01</span>
             <div>
               <h3>Tell us your idea</h3>
-              <p>Describe your project or business requirements.</p>
+              <p>
+                Describe your project or business requirements.
+              </p>
             </div>
           </div>
 
@@ -126,7 +135,9 @@ function Contact() {
             <span>02</span>
             <div>
               <h3>We review your enquiry</h3>
-              <p>We'll understand your needs and the solution you're looking for.</p>
+              <p>
+                We'll understand your needs and the solution you're looking for.
+              </p>
             </div>
           </div>
 
@@ -134,13 +145,16 @@ function Contact() {
             <span>03</span>
             <div>
               <h3>Let's move forward</h3>
-              <p>We'll explore the next steps together.</p>
+              <p>
+                We'll explore the next steps together.
+              </p>
             </div>
           </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <h2>Send an Enquiry</h2>
+
           <p>Fill in the details below to get started.</p>
 
           <label htmlFor="contact-name">Full Name</label>
@@ -177,7 +191,9 @@ function Contact() {
           >
             <option value="">Select a service</option>
             <option value="Web Development">Web Development</option>
-            <option value="AI & Machine Learning">AI & Machine Learning</option>
+            <option value="AI & Machine Learning">
+              AI & Machine Learning
+            </option>
             <option value="UI/UX Design">UI/UX Design</option>
             <option value="Cloud Solutions">Cloud Solutions</option>
             <option value="Other">Other</option>
@@ -196,12 +212,7 @@ function Contact() {
             required
           />
 
-          {status.message && (
-            <div className={`contact-status ${status.type}`} role="status">
-              {status.message}
-            </div>
-          )}
-
+          {/* SEND BUTTON */}
           <button
             type="submit"
             className="button button-gold contact-submit"
@@ -210,7 +221,21 @@ function Contact() {
             {loading ? "Submitting..." : "Send Enquiry ↗"}
           </button>
 
-          <small>Your information will only be used to respond to your enquiry.</small>
+          {/* SUCCESS OR ERROR MESSAGE */}
+          {status.message && (
+            <div
+              className={`contact-status ${status.type}`}
+              role="status"
+            >
+              {status.message}
+            </div>
+          )}
+
+          {/* PRIVACY NOTE */}
+          <small>
+            Your personal information will be kept confidential
+            and used only to respond to your enquiry.
+          </small>
         </form>
       </section>
     </div>
